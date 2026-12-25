@@ -17,10 +17,14 @@ export function Intro({ name, children, locale }: { name: string; children: Reac
   const characters = Array.from(name);
   const effectivePhase = phase;
   // Last character finishes before the hold, exit, and homepage reveal begin.
-  const exitDelay = 0.3 + Math.max(0, characters.length - 1) * 0.09 + 0.4 + 0.35;
+  const stagger = 0.04;
+  const exitDelay = 0.1 + Math.max(0, characters.length - 1) * stagger + 0.4 + 0.2;
+  const exitDuration = 0.45;
   const timing = {
+    "--intro-stagger": `${stagger}s`,
+    "--intro-exit-duration": `${exitDuration}s`,
     "--intro-exit-delay": `${exitDelay}s`,
-    "--home-reveal-delay": `${effectivePhase === "navigated" || effectivePhase === "skipped" ? 0 : exitDelay + 0.8}s`,
+    "--home-reveal-delay": `${effectivePhase === "navigated" || effectivePhase === "skipped" ? 0 : exitDelay + exitDuration}s`,
   } as CSSProperties;
 
   useEffect(() => {
