@@ -13,12 +13,14 @@ export function ArabicIntroName({name}: {name: string}) {
     const element = source.current;
     const text = element?.firstChild;
     if (!element || !text) return;
+    // If hydration missed the stagger, let the server-rendered name finish instead of restarting.
+    if (getComputedStyle(element).opacity !== "0") return;
+    const segments = [...new Intl.Segmenter("ar", {granularity: "grapheme"}).segment(name)];
     let active = true;
     function measure() {
       if (!active || !element || !text) return;
       const bounds = element.getBoundingClientRect();
       const range = document.createRange();
-      const segments = [...new Intl.Segmenter("ar", {granularity: "grapheme"}).segment(name)];
       setSlices(segments.map((segment, index) => {
         range.setStart(text, segment.index);
         range.setEnd(text, segment.index + segment.segment.length);

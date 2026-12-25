@@ -9,7 +9,7 @@ All paths below are relative to `public/`.
 | Files | Source / owner | Terms and decision |
 | --- | --- | --- |
 | `fonts/geist-latin-variable.woff2`, `fonts/geist-OFL.txt` | Geist, Vercel; copyright and license in the accompanying notice | Retained with the SIL Open Font License 1.1 notice. The font is not relicensed by this project. |
-| `fonts/noto-sans-arabic/NotoSansArabic-Variable.ttf`, `fonts/noto-sans-arabic/OFL.txt` | The Noto Project Authors; unmodified Google Fonts distribution | Bundled as the fallback when private Thmanyah files are absent, with the SIL Open Font License 1.1 notice. |
+| `fonts/noto-sans-arabic/NotoSansArabic-Variable.woff2`, `fonts/noto-sans-arabic/OFL.txt` | The Noto Project Authors; subset of the Google Fonts distribution | Bundled as the fallback when private Thmanyah files are absent, with the SIL Open Font License 1.1 notice. |
 | `images/abdullah-portrait-light.webp`, `images/abdullah-portrait-dark.webp` | Owner-supplied photograph, AI-styled studio portraits | Retained for this personal portfolio, not offered as stock assets or a reusable identity. |
 | `images/projects/iphone-desktop.webp`, `images/projects/iphone-mobile.webp` | Screenshots of [the owner's iPhone learning implementation](https://abdullah-iphone-website.netlify.app/) | Retained to document the implementation. Apple product imagery/branding belongs to its respective owners; screenshot provenance does not grant rights to reuse that artwork. |
 | `images/projects/brainwave-desktop.webp`, `images/projects/brainwave-mobile.webp` | Screenshots of [the owner's Brain Wave learning implementation](https://abdullah-brain-wave.netlify.app/) | Retained as project documentation. Tutorial/reference design and artwork are not the owner's original commercial work; underlying asset terms have not been independently verified. |
@@ -21,9 +21,14 @@ The README preview at `docs/images/portfolio-desktop.webp` is a screenshot of th
 
 ### Noto Sans Arabic source
 
-The font and notice were obtained from [Google Fonts at the pinned source revision](https://github.com/google/fonts/tree/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosansarabic). The upstream binary is `NotoSansArabic[wdth,wght].ttf`; this edition changes only its filename to simplify paths. Its weight axis supports 100–900. No conversion of Thmanyah is used.
+The font and notice were obtained from [Google Fonts at the pinned source revision](https://github.com/google/fonts/tree/bd8f81ddb5c74d5c8897b36ad88b440266245103/ofl/notosansarabic). The upstream binary is `NotoSansArabic[wdth,wght].ttf`. The public build pins the default width, retains the 100–900 weight axis and shaping features, and subsets to Arabic, Latin-1 and punctuation. No conversion of Thmanyah is used.
 
-SHA-256 of the bundled binary: `63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e`.
+To reproduce from the upstream TTF (SHA-256 `63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e`) with FontTools 4.65 and Brotli:
+
+```sh
+fonttools varLib.instancer 'NotoSansArabic[wdth,wght].ttf' wdth=100 -o normal.ttf
+pyftsubset normal.ttf --unicodes='U+0000-00FF,U+0600-06FF,U+2000-206F,U+20AC,U+2122' --layout-features='*' --flavor=woff2 --output-file=NotoSansArabic-Variable.woff2
+```
 
 ## Code and design origin
 

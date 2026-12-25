@@ -291,9 +291,9 @@ main { scroll-margin-top: 88px; }
 @keyframes hero-enter { from { opacity: 0; transform: translateY(80px); visibility: hidden; } to { opacity: 1; transform: translateY(0); visibility: visible; } }
 @keyframes intro-character { from { opacity: 0; transform: translateY(270px); filter: blur(5px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
 @keyframes intro-exit { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-48px); visibility: hidden; } }
-.intro { position: fixed; inset: 0; width: 100%; height: 100svh; z-index: 40; border: 0; padding: 24px; display: grid; place-items: center; background: var(--color-background); color: var(--color-foreground); overflow: hidden; animation: intro-exit .8s cubic-bezier(.4,0,.2,1) var(--intro-exit-delay) forwards; }
+.intro { position: fixed; inset: 0; width: 100%; height: 100svh; z-index: 40; border: 0; padding: 24px; display: grid; place-items: center; background: var(--color-background); color: var(--color-foreground); overflow: hidden; animation: intro-exit var(--intro-exit-duration) cubic-bezier(.4,0,.2,1) var(--intro-exit-delay) forwards; }
 .intro-name { font-size: 32px; font-weight: 300; line-height: 40px; letter-spacing: -.04em; }
-.intro-name > span { display: inline-block; animation: intro-character .4s cubic-bezier(.96,-.02,.38,1.01) calc(.3s + var(--character) * .09s) both; }
+.intro-name > span, .intro-arabic-glyph { display: inline-block; animation: intro-character .4s cubic-bezier(.96,-.02,.38,1.01) calc(.1s + var(--character) * var(--intro-stagger)) both; }
 .intro-skip { position: absolute; bottom: 24px; font-size: 14px; opacity: 0; }
 .intro:focus-visible .intro-skip { opacity: 1; }
 
@@ -399,8 +399,9 @@ main { scroll-margin-top: 88px; }
 [lang="ar"] .intro-name { line-height: 1.6; letter-spacing: 0; }
 .intro-name[data-locale="ar"] > span { animation: none; }
 .intro-arabic-name { position: relative; display: inline-block; white-space: pre; }
-.intro-arabic-source { visibility: hidden; }
-.intro-arabic-glyph { position: absolute; top: 0; height: 100%; overflow: hidden; animation: intro-character .4s cubic-bezier(.96,-.02,.38,1.01) calc(.3s + var(--character) * .09s) both; }
+.intro-arabic-source:only-child { display: inline-block; animation: intro-character .4s cubic-bezier(.96,-.02,.38,1.01) .35s both; }
+.intro-arabic-source:not(:only-child) { visibility: hidden; }
+.intro-arabic-glyph { position: absolute; top: 0; height: 100%; overflow: hidden; }
 .intro-arabic-copy { position: absolute; top: 0; white-space: pre; }
 [lang="ar"] .portrait-view-cursor { letter-spacing: 0; font-size: 14px; }
 [dir="rtl"] .project-arrow svg { transform: scaleX(-1); }
